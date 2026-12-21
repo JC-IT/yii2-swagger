@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace WolfpackIT\swagger\actions;
 
-use OpenApi\Annotations\OpenApi;
 use yii\helpers\Json;
 
 class SwaggerApiAction extends \light\swagger\SwaggerApiAction
@@ -17,10 +16,7 @@ class SwaggerApiAction extends \light\swagger\SwaggerApiAction
 
     public function run(): array
     {
-        /** @var OpenApi $specification */
-        $specification = parent::run();
-
-        $result = $specification->toJson();
+        $result = json_encode(parent::run(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 
         foreach ($this->replacements as $search => $replace) {
             $result = str_replace("{{$search}}", $replace, $result);
